@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodExpress - Delicious Food Delivered Fast</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <h2>🍕 FoodExpress</h2>
+                </div>
+                <nav class="nav">
+                    <a href="#home" data-page="home" class="nav-link active">Home</a>
+                    <a href="#restaurants" data-page="restaurants" class="nav-link">Restaurants</a>
+                    <a href="#about" data-page="about" class="nav-link">About</a>
+                    <a href="#contact" data-page="contact" class="nav-link">Contact</a>
+                </nav>
+                <div class="header__actions">
+                    <div class="search-container">
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search restaurants or dishes...">
+                        <button id="searchBtn" class="search-btn">🔍</button>
+                    </div>
+                    <button id="themeToggle" class="theme-toggle">🌙</button>
+                    <button id="cartToggle" class="cart-toggle">
+                        🛒 <span id="cartCount" class="cart-count">0</span>
+                    </button>
+                    <div class="auth-buttons">
+                        <button id="loginBtn" class="btn btn--outline btn--sm">Login</button>
+                        <button id="logoutBtn" class="btn btn--outline btn--sm hidden">Logout</button>
+                        <button id="profileBtn" class="btn btn--primary btn--sm hidden">Profile</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login/Registration Modal -->
+    <div id="authModal" class="modal hidden">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content auth-modal">
+            <div class="modal__header">
+                <h3 id="authTitle">Welcome to FoodExpress</h3>
+                <button id="closeAuthModal" class="modal__close">✕</button>
+            </div>
+            <div class="modal__body">
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail" class="form-label">Email</label>
+                        <input type="email" id="loginEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword" class="form-label">Password</label>
+                        <input type="password" id="loginPassword" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Sign In</button>
+                    <div class="auth-divider">
+                        <span>or continue with</span>
+                    </div>
+                    <div class="social-login">
+                        <button type="button" class="btn btn--outline social-btn">
+                            <span class="social-icon">📧</span> Google
+                        </button>
+                        <button type="button" class="btn btn--outline social-btn">
+                            <span class="social-icon">📘</span> Facebook
+                        </button>
+                    </div>
+                    <div class="auth-links">
+                        <a href="#" id="forgotPasswordLink">Forgot password?</a>
+                        <p>Don't have an account? <a href="#" id="showSignupForm">Sign up</a></p>
+                    </div>
+                </form>
+
+                <!-- Registration Form -->
+                <form id="signupForm" class="auth-form hidden">
+                    <div class="form-group">
+                        <label for="signupName" class="form-label">Full Name</label>
+                        <input type="text" id="signupName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail" class="form-label">Email</label>
+                        <input type="email" id="signupEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword" class="form-label">Password</label>
+                        <input type="password" id="signupPassword" class="form-control" required>
+                        <div id="passwordStrength" class="password-strength hidden">
+                            <div class="strength-bar"></div>
+                            <span class="strength-text">Weak</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword" class="form-label">Confirm Password</label>
+                        <input type="password" id="confirmPassword" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <span>I agree to the <a href="#" target="_blank">Terms and Conditions</a></span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Create Account</button>
+                    <div class="auth-links">
+                        <p>Already have an account? <a href="#" id="showLoginForm">Sign in</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Content Container -->
+    <main id="pageContent">
+        <!-- Home Page -->
+        <div id="homePage" class="page-section active">
+            <!-- Promotional Banner -->
+            <div id="promoBanner" class="promo-banner">
+                <p id="promoText">Free delivery on orders over $30!</p>
+            </div>
+
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container">
+                    <div class="hero__content">
+                        <h1>Delicious Food Delivered Fast</h1>
+                        <p>Order from your favorite restaurants and get it delivered in 30 minutes or less</p>
+                        <div class="hero__cta">
+                            <button id="orderNowBtn" class="btn btn--primary btn--lg">Order Now</button>
+                        </div>
+                        <div class="hero__stats">
+                            <div class="stat">
+                                <strong>500+</strong>
+                                <span>Restaurants</span>
+                            </div>
+                            <div class="stat">
+                                <strong>30 min</strong>
+                                <span>Avg Delivery</span>
+                            </div>
+                            <div class="stat">
+                                <strong>4.8★</strong>
+                                <span>Customer Rating</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Restaurants Preview -->
+            <section class="featured-preview">
+                <div class="container">
+                    <h2>Featured Restaurants</h2>
+                    <div id="featuredGrid" class="restaurant-grid">
+                        <!-- Featured restaurants will be populated by JavaScript -->
+                    </div>
+                    <div class="text-center">
+                        <button id="viewAllRestaurants" class="btn btn--outline">View All Restaurants</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Popular Cuisines -->
+            <section class="cuisines">
+                <div class="container">
+                    <h2>Popular Cuisines</h2>
+                    <div class="cuisine-grid">
+                        <div class="cuisine-card" data-cuisine="Italian">
+                            <div class="cuisine-icon">🍕</div>
+                            <h3>Italian</h3>
+                        </div>
+                        <div class="cuisine-card" data-cuisine="Chinese">
+                            <div class="cuisine-icon">🥡</div>
+                            <h3>Chinese</h3>
+                        </div>
+                        <div class="cuisine-card" data-cuisine="Indian">
+                            <div class="cuisine-icon">🍛</div>
+                            <h3>Indian</h3>
+                        </div>
+                        <div class="cuisine-card" data-cuisine="Mexican">
+                            <div class="cuisine-icon">🌮</div>
+                            <h3>Mexican</h3>
+                        </div>
+                        <div class="cuisine-card" data-cuisine="American">
+                            <div class="cuisine-icon">🍔</div>
+                            <h3>American</h3>
+                        </div>
+                        <div class="cuisine-card" data-cuisine="Japanese">
+                            <div class="cuisine-icon">🍣</div>
+                            <h3>Japanese</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="testimonials">
+                <div class="container">
+                    <h2>What Our Customers Say</h2>
+                    <div id="testimonialsGrid" class="testimonials-grid">
+                        <!-- Testimonials will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Restaurants Page -->
+        <div id="restaurantsPage" class="page-section">
+            <!-- Filters -->
+            <section class="filters">
+                <div class="container">
+                    <div class="filters__content">
+                        <div class="filter-group">
+                            <label for="cuisineFilter">Cuisine:</label>
+                            <select id="cuisineFilter" class="form-control">
+                                <option value="">All Cuisines</option>
+                                <option value="Italian">Italian</option>
+                                <option value="Chinese">Chinese</option>
+                                <option value="Indian">Indian</option>
+                                <option value="Mexican">Mexican</option>
+                                <option value="American">American</option>
+                                <option value="Japanese">Japanese</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="sortFilter">Sort by:</label>
+                            <select id="sortFilter" class="form-control">
+                                <option value="rating">Rating</option>
+                                <option value="deliveryTime">Delivery Time</option>
+                                <option value="name">Name</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Restaurants Grid -->
+            <section class="restaurants">
+                <div class="container">
+                    <h2>All Restaurants</h2>
+                    <div id="restaurantGrid" class="restaurant-grid">
+                        <!-- Restaurants will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- About Page -->
+        <div id="aboutPage" class="page-section">
+            <section class="about-hero">
+                <div class="container">
+                    <h1>About FoodExpress</h1>
+                    <p class="lead">Connecting food lovers with their favorite restaurants since 2020</p>
+                </div>
+            </section>
+
+            <section class="about-content">
+                <div class="container">
+                    <div class="about-grid">
+                        <div class="about-text">
+                            <h2>Our Mission</h2>
+                            <p>At FoodExpress, we believe that great food should be accessible to everyone, everywhere. Our mission is to connect food lovers with their favorite restaurants through a seamless, reliable, and delightful delivery experience.</p>
+                            
+                            <h3>Our Story</h3>
+                            <p>Founded in 2020, FoodExpress started as a small startup with a big dream: to revolutionize food delivery. Today, we're proud to serve over 100,000 satisfied customers across 25+ cities, working with 500+ restaurants to bring you the best culinary experiences right to your doorstep.</p>
+                        </div>
+                        <div class="about-stats">
+                            <div class="stat-card">
+                                <div class="stat-number">500+</div>
+                                <div class="stat-label">Restaurant Partners</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">100K+</div>
+                                <div class="stat-label">Happy Customers</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">25+</div>
+                                <div class="stat-label">Cities Served</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">50+</div>
+                                <div class="stat-label">Team Members</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="team-section">
+                <div class="container">
+                    <h2>Meet Our Team</h2>
+                    <div id="teamGrid" class="team-grid">
+                        <!-- Team members will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <section class="values-section">
+                <div class="container">
+                    <h2>Our Values</h2>
+                    <div class="values-grid">
+                        <div class="value-card">
+                            <div class="value-icon">🚀</div>
+                            <h3>Speed & Reliability</h3>
+                            <p>We guarantee fast delivery times without compromising on food quality or customer service.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon">🤝</div>
+                            <h3>Partner Success</h3>
+                            <p>We're committed to helping our restaurant partners grow their business through our platform.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon">💚</div>
+                            <h3>Sustainability</h3>
+                            <p>We're working towards a more sustainable future with eco-friendly packaging and carbon-neutral delivery.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contactPage" class="page-section">
+            <section class="contact-hero">
+                <div class="container">
+                    <h1>Get in Touch</h1>
+                    <p class="lead">We're here to help! Reach out to us anytime.</p>
+                </div>
+            </section>
+
+            <section class="contact-content">
+                <div class="container">
+                    <div class="contact-grid">
+                        <div class="contact-form-section">
+                            <h2>Send us a Message</h2>
+                            <form id="contactForm" class="contact-form">
+                                <div class="form-group">
+                                    <label for="contactName" class="form-label">Full Name</label>
+                                    <input type="text" id="contactName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactEmail" class="form-label">Email</label>
+                                    <input type="email" id="contactEmail" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactSubject" class="form-label">Subject</label>
+                                    <select id="contactSubject" class="form-control" required>
+                                        <option value="">Select a subject</option>
+                                        <option value="general">General Inquiry</option>
+                                        <option value="order">Order Issue</option>
+                                        <option value="restaurant">Restaurant Partnership</option>
+                                        <option value="feedback">Feedback</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactMessage" class="form-label">Message</label>
+                                    <textarea id="contactMessage" class="form-control" rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn--primary">Send Message</button>
+                            </form>
+                        </div>
+                        
+                        <div class="contact-info-section">
+                            <h2>Contact Information</h2>
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <div class="contact-icon">📞</div>
+                                    <div>
+                                        <strong>Phone</strong>
+                                        <p>1-800-FOOD-NOW</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon">📧</div>
+                                    <div>
+                                        <strong>Email</strong>
+                                        <p>support@foodexpress.com</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon">📍</div>
+                                    <div>
+                                        <strong>Address</strong>
+                                        <p>123 Food Street<br>Delivery City, DC 12345</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon">🕒</div>
+                                    <div>
+                                        <strong>Support Hours</strong>
+                                        <p>24/7 Customer Support<br>Response time: Within 2 hours</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="faq-section">
+                                <h3>Frequently Asked Questions</h3>
+                                <div id="faqAccordion" class="faq-accordion">
+                                    <!-- FAQ items will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page-section">
+            <section class="profile-header">
+                <div class="container">
+                    <h1>My Account</h1>
+                    <p class="lead">Manage your profile and order history</p>
+                </div>
+            </section>
+
+            <section class="profile-content">
+                <div class="container">
+                    <div class="profile-grid">
+                        <div class="profile-sidebar">
+                            <div class="profile-nav">
+                                <button class="profile-nav-item active" data-section="dashboard">Dashboard</button>
+                                <button class="profile-nav-item" data-section="orders">Order History</button>
+                                <button class="profile-nav-item" data-section="favorites">Favorites</button>
+                                <button class="profile-nav-item" data-section="settings">Settings</button>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-main">
+                            <div id="dashboardSection" class="profile-section active">
+                                <h2>Dashboard</h2>
+                                <div class="dashboard-stats">
+                                    <div class="stat-card">
+                                        <div class="stat-number">12</div>
+                                        <div class="stat-label">Total Orders</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-number">5</div>
+                                        <div class="stat-label">Favorite Restaurants</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-number">$248</div>
+                                        <div class="stat-label">Total Spent</div>
+                                    </div>
+                                </div>
+                                <div class="recent-activity">
+                                    <h3>Recent Activity</h3>
+                                    <p>Welcome back! Your last order was from Mario's Pizzeria on July 28, 2025.</p>
+                                </div>
+                            </div>
+                            
+                            <div id="ordersSection" class="profile-section">
+                                <h2>Order History</h2>
+                                <div class="orders-list">
+                                    <div class="order-item">
+                                        <div class="order-info">
+                                            <strong>Mario's Pizzeria</strong>
+                                            <p>Margherita Pizza, Garlic Bread</p>
+                                            <small>July 28, 2025</small>
+                                        </div>
+                                        <div class="order-status status--success">Delivered</div>
+                                        <div class="order-total">$24.98</div>
+                                    </div>
+                                    <div class="order-item">
+                                        <div class="order-info">
+                                            <strong>Spice Garden</strong>
+                                            <p>Butter Chicken, Naan Bread</p>
+                                            <small>July 25, 2025</small>
+                                        </div>
+                                        <div class="order-status status--success">Delivered</div>
+                                        <div class="order-total">$19.99</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="favoritesSection" class="profile-section">
+                                <h2>Favorite Restaurants</h2>
+                                <div id="favoritesList" class="favorites-list">
+                                    <p>You haven't added any favorites yet. Start exploring restaurants to add them to your favorites!</p>
+                                </div>
+                            </div>
+                            
+                            <div id="settingsSection" class="profile-section">
+                                <h2>Account Settings</h2>
+                                <form class="settings-form">
+                                    <div class="form-group">
+                                        <label for="settingsName" class="form-label">Full Name</label>
+                                        <input type="text" id="settingsName" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="settingsEmail" class="form-label">Email</label>
+                                        <input type="email" id="settingsEmail" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="settingsPhone" class="form-label">Phone Number</label>
+                                        <input type="tel" id="settingsPhone" class="form-control">
+                                    </div>
+                                    <button type="submit" class="btn btn--primary">Save Changes</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Restaurant Menu Modal -->
+    <div id="menuModal" class="modal hidden">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <div id="modalRestaurantInfo" class="restaurant-info">
+                    <!-- Restaurant info will be populated by JavaScript -->
+                </div>
+                <button id="closeModal" class="modal__close">✕</button>
+            </div>
+            <div class="modal__body">
+                <div class="menu-categories">
+                    <div id="menuCategories" class="category-buttons">
+                        <!-- Category buttons will be populated by JavaScript -->
+                    </div>
+                </div>
+                <div id="menuItems" class="menu-items">
+                    <!-- Menu items will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar hidden">
+        <div class="cart-sidebar__header">
+            <h3>Your Order</h3>
+            <button id="closeCart" class="cart-close">✕</button>
+        </div>
+        <div class="cart-sidebar__content">
+            <div id="cartItems" class="cart-items">
+                <div class="empty-cart">
+                    <p>Your cart is empty</p>
+                    <p>Add some delicious items to get started!</p>
+                </div>
+            </div>
+            <div class="cart-summary hidden">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Fee:</span>
+                    <span>$3.99</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="total">$0.00</span>
+                </div>
+                <div class="cart-actions">
+                    <button id="clearCart" class="btn btn--outline btn--full-width">Clear Cart</button>
+                    <button id="checkoutBtn" class="btn btn--primary btn--full-width">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3>FoodExpress</h3>
+                    <p>Delivering happiness, one meal at a time.</p>
+                    <div class="social-links">
+                        <a href="#" target="_blank">📘 Facebook</a>
+                        <a href="#" target="_blank">🐦 Twitter</a>
+                        <a href="#" target="_blank">📷 Instagram</a>
+                    </div>
+                </div>
+                <div class="footer__section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about" class="nav-link" data-page="about">About Us</a></li>
+                        <li><a href="#restaurants" class="nav-link" data-page="restaurants">Restaurants</a></li>
+                        <li><a href="#contact" class="nav-link" data-page="contact">Contact</a></li>
+                        <li><a href="#">Help</a></li>
+                    </ul>
+                </div>
+                <div class="footer__section">
+                    <h4>Contact Info</h4>
+                    <p>📞 1-800-FOOD-NOW</p>
+                    <p>📧 support@foodexpress.com</p>
+                    <p>📍 123 Food Street, Delivery City, DC 12345</p>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2025 FoodExpress. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
